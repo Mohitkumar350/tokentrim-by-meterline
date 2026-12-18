@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tokentrim-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=shared && npm run prisma:generate --workspace=backend && npm run build --workspace=backend
+    startCommand: npm run start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_DAILY_BUDGET_USD
+        value: "5.00"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false

@@ -8,6 +8,7 @@ dist/
 build/
 .vite/
 coverage/
+*.tsbuildinfo
 
 # Environment variables (never commit secrets)
 .env
