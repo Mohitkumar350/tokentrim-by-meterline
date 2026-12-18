@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  companyName      String?
+  jobRole          String?
+  monthlySpendBand String?
+  wantsMeterlineCall Boolean @default(false)
+  wantsPriceAlerts Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  reports          Report[]
+}
+
+model Report {
+  id                                String   @id @default(cuid())
+  publicId                          String   @unique
+  leadId                            String?
+  lead                              Lead?    @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  inputJson                         Json
+  resultJson                        Json
+  currentMonthlyCost                Float
+  optimizedMonthlyCost              Float
+  optimizedWithCommittedMonthlyCost Float
+  directMonthlySavings              Float
+  totalMonthlySavings               Float
+  directAnnualSavings               Float
+  directSavingsPct                  Float
+  experienceTier                    String
+  createdAt                         DateTime @default(now())
+
+  @@index([publicId])
+  @@index([createdAt])
+}
+
+model DailyAiUsage {
+  id           String   @id @default(cuid())
+  dateKey      String   @unique
+  requestCount Int      @default(0)
+  promptTokens Int      @default(0)
+  outputTokens Int      @default(0)
+  estimatedUsd Float    @default(0)
+  updatedAt    DateTime @updatedAt
+}
